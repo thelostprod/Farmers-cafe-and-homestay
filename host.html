@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Story | Arun's Journey to Farmers' Cafe & Homestay in Himachal</title>
+<meta name="description" content="Read Arun's personal story of leaving city life to build Farmers' Cafe & Homestay in Himachal Pradesh. A journey of finding peace, purpose, and mountain living.">
+<link rel="canonical" href="https://farmerscafe.in/host.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Preload -->
+<link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v15/co3YmX5slCNuHLi8bLeY9IX7hFlF1WmRlP2e0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://farmerscafe.in/host.html">
+<meta property="og:title" content="My Story | Arun's Journey to Farmers' Cafe & Homestay in Himachal">
+<meta property="og:description" content="Read Arun's personal story of leaving city life to build Farmers' Cafe & Homestay in Himachal Pradesh. A journey of finding peace, purpose, and mountain living.">
+<meta property="og:image" content="https://farmerscafe.in/arun_image.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://farmerscafe.in/host.html">
+<meta property="twitter:title" content="My Story | Arun's Journey to Farmers' Cafe & Homestay in Himachal">
+<meta property="twitter:description" content="Read Arun's personal story of leaving city life to build Farmers' Cafe & Homestay in Himachal Pradesh. A journey of finding peace, purpose, and mountain living.">
+<meta property="twitter:image" content="https://farmerscafe.in/arun_image.png">
+<style>
+  .story-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+  
+  .story-paragraph {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s var(--ease-spring), transform 0.8s var(--ease-spring);
+  }
+  
+  .story-paragraph.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .journey-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin: 60px 0;
+    padding: 40px;
+    background: linear-gradient(135deg, #F5F5F7 0%, #FFFFFF 100%);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .journey-step {
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s var(--ease-spring);
+  }
+  
+  .journey-step.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .journey-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 16px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  .journey-step:nth-child(1) .journey-icon {
+    background: var(--summer-blue);
+    color: white;
+    animation-delay: 0s;
+  }
+  
+  .journey-step:nth-child(2) .journey-icon {
+    background: var(--summer-orange);
+    color: white;
+    animation-delay: 0.5s;
+  }
+  
+  .journey-step:nth-child(3) .journey-icon {
+    background: var(--summer-green);
+    color: white;
+    animation-delay: 1s;
+  }
+  
+  .journey-arrow {
+    font-size: 24px;
+    color: var(--ink-soft);
+    animation: arrowMove 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  
+  @keyframes arrowMove {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+  }
+  
+  .journey-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .highlight-text {
+    color: var(--summer-orange);
+    font-weight: 600;
+  }
+  
+  .mountain-bg {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(180deg, transparent 0%, rgba(90, 200, 250, 0.1) 100%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  .floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+  
+  .floating-element {
+    position: absolute;
+    opacity: 0.1;
+    font-size: 24px;
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .floating-element:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+  
+  .floating-element:nth-child(2) {
+    top: 40%;
+    right: 15%;
+    animation-delay: 2s;
+  }
+  
+  .floating-element:nth-child(3) {
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 4s;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+  }
+  
+  .welcome-banner {
+    text-align: center;
+    padding: 60px 32px;
+    background: linear-gradient(135deg, var(--summer-green) 0%, var(--summer-green-dark) 100%);
+    color: white;
+    border-radius: var(--radius-lg);
+    margin-top: 60px;
+  }
+  
+  .welcome-banner h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+  
+  .welcome-banner p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Farmers' Cafe & Homestay logo" class="site-logo" width="208" height="52">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#tours">Tours</a></li>
+      <li><a href="index.html#cafe">Cafe</a></li>
+      <li><a href="host.html" class="active">My Story</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="https://wa.me/919805572423?text=Hello%20Arun%20(Joy)%2C%0A%0AI%20came%20across%20Farmers%27%20Cafe%20and%20I%20am%20interested%20in%20learning%20more%20about%20your%20tours%20and%20experiences.%20Could%20you%20please%20share%20the%20details%3F%0A%0AThank%20you." target="_blank" rel="noopener">Message Arun</a>
+    <button class="nav-toggle">Menu</button>
+  </div>
+</nav>
+
+<header class="hero photo hero-photo" style="min-height:60vh;">
+  <img src="arun_image.png" alt="Arun (host)" class="hero-bg-image img-fit--portrait">
+  <div class="wrap hero-content">
+    <span class="eyebrow">My journey</span>
+    <h1>From City to Mountains</h1>
+    <p class="lede">19 years of city life, one decision to return home, and a dream to share the peace of my village with the world.</p>
+  </div>
+</header>
+
+<div class="floating-elements">
+  <div class="floating-element">🏔️</div>
+  <div class="floating-element">🌿</div>
+  <div class="floating-element">☕</div>
+</div>
+
+<div class="mountain-bg"></div>
+
+<section class="section-white">
+  <div class="story-section">
+    <p class="story-paragraph">For <span class="highlight-text">19 years</span> I lived, studied and worked in Bangalore, Hyderabad, Orissa, New Delhi and Chandigarh.</p>
+    
+    <div class="journey-visual">
+      <div class="journey-step">
+        <div class="journey-icon">🏙️</div>
+        <div class="journey-label">City Life</div>
+      </div>
+      <div class="journey-arrow">→</div>
+      <div class="journey-step">
+        <div class="journey-icon">💼</div>
+        <div class="journey-label">Career</div>
+      </div>
+      <div class="journey-arrow">→</div>
+      <div class="journey-step">
+        <div class="journey-icon">🏔️</div>
+        <div class="journey-label">Return Home</div>
+      </div>
+    </div>
+    
+    <p class="story-paragraph">My career gave me knowledge, experience and opportunities, but no matter where life took me, my heart always belonged to my native village.</p>
+    
+    <p class="story-paragraph">Every visit back home reminded me of my childhood village life — <span class="highlight-text">peaceful mountains, fresh air, simple village life</span> and warmth of the people. Slowly, a dream began to grow: to return, create something meaningful and share the beauty of my homeland with others.</p>
+    
+    <p class="story-paragraph">So, I made the biggest decision of my life. I left my engineering career and came back to my village to build a café and homestay.</p>
+    
+    <p class="story-paragraph">Today, this place is more than just a business. It is a space where travellers can experience real village life — <span class="highlight-text">fresh local food, peaceful stays, village walks, yoga and meditation, farming, gardening, bonfires</span> and heartfelt conversations.</p>
+    
+    <p class="story-paragraph">My journey proves that success is not only about climbing the corporate ladder. Sometimes, true success is returning to your roots, following your passion and creating happiness and joy for yourself and others.</p>
+    
+    <div class="welcome-banner">
+      <h2>Welcome to my café and homestay</h2>
+      <p>Where every guest arrives as a traveller and leaves as family. Come experience the peace, simplicity and beauty of the mountain village through your stay.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Farmer's Cafe &amp; Homestay</h4>
+        <p>A homestay, cafe, and three tours back to stillness — in the mountains of Himachal Pradesh.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#tours">Tours</a></li>
+          <li><a href="index.html#cafe">Cafe</a></li>
+          <li><a href="host.html">My Story</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Find us</h4>
+        <ul>
+          <li>Tehsil Amb, V.P.O, Thathal, Himachal Pradesh 177211</li>
+          <li>+91 9805572423</li>
+          <li>aruneng85@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Farmer's Cafe &amp; Homestay</span>
+      <span>Built with intention, not templates.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919805572423?text=Hello%20Arun%20(Joy)%2C%0A%0AI%20came%20across%20Farmers%27%20Cafe%20and%20I%20am%20interested%20in%20learning%20more%20about%20your%20tours%20and%20experiences.%20Could%20you%20please%20share%20the%20details%3F%0A%0AThank%20you." target="_blank" rel="noopener">💬 Chat with Arun</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var storyParagraphs = document.querySelectorAll('.story-paragraph');
+  var journeySteps = document.querySelectorAll('.journey-step');
+  
+  function revealOnScroll() {
+    var windowHeight = window.innerHeight;
+    
+    storyParagraphs.forEach(function(paragraph) {
+      var elementTop = paragraph.getBoundingClientRect().top;
+      if (elementTop < windowHeight - 100) {
+        paragraph.classList.add('visible');
+      }
+    });
+    
+    journeySteps.forEach(function(step, index) {
+      var elementTop = step.getBoundingClientRect().top;
+      if (elementTop < windowHeight - 100) {
+        setTimeout(function() {
+          step.classList.add('visible');
+        }, index * 200);
+      }
+    });
+  }
+  
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
